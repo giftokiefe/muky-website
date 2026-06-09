@@ -1,0 +1,88 @@
+/* ─── Services ──────────────────────────────────────────── */
+#services { background:var(--off-white); }
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.svc-card {
+  background:var(--white); border-radius:8px; padding:34px 26px;
+  position:relative; overflow:hidden; cursor:pointer;
+  transition:var(--t); border:1px solid rgba(0,0,0,.06);
+}
+.svc-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:3px; background:var(--gold);
+  transform:scaleX(0); transform-origin:left; transition:transform .3s ease;
+}
+.svc-card:hover          { transform:translateY(-7px); box-shadow:0 22px 52px rgba(0,0,0,.1); }
+.svc-card:hover::before  { transform:scaleX(1); }
+.svc-ico {
+  width:58px; height:58px; background:var(--gold-tint); border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.35rem; color:var(--gold-dark); margin-bottom:18px;
+  transition:var(--t);
+}
+.svc-card:hover .svc-ico { background:var(--gold); color:var(--black); }
+.svc-h { font:700 1.02rem/1.3 'Montserrat',sans-serif; color:var(--dark); margin-bottom:9px; }
+.svc-p { font-size:.88rem; color:var(--gray); line-height:1.72; }
+.svc-more {
+  display:inline-flex; align-items:center; gap:5px;
+  color:var(--gold-dark); font:.78rem/1 'Montserrat',sans-serif; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px; margin-top:14px;
+  opacity:0; transform:translateX(-8px); transition:var(--t);
+}
+.svc-card:hover .svc-more { opacity:1; transform:translateX(0); }
+
+/* ─── Expertise tabs ────────────────────────────────────── */
+#expertise { background:var(--white); }
+.tabs-nav {
+  display:flex; gap:2px; flex-wrap:wrap;
+  border-bottom:2px solid rgba(0,0,0,.07); margin-bottom:42px;
+}
+.tb {
+  padding:13px 22px;
+  font:.78rem/1 'Montserrat',sans-serif; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px;
+  color:var(--gray); background:none; border:none;
+  border-bottom:3px solid transparent;
+  cursor:pointer; transition:var(--t);
+  margin-bottom:-2px; white-space:nowrap;
+}
+.tb:hover { color:var(--dark); }
+.tb.on    { color:var(--gold-dark); border-bottom-color:var(--gold); }
+.tab-pane    { display:none; }
+.tab-pane.on { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.tp-body h3  { font:800 1.58rem/1.25 'Montserrat',sans-serif; color:var(--dark); margin-bottom:14px; }
+.tp-body p   { font-size:.93rem; color:var(--gray); line-height:1.9; margin-bottom:12px; }
+.tp-pts { margin-top:18px; }
+.tp-pt  { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid rgba(0,0,0,.06); }
+.tp-pt:last-child { border-bottom:none; }
+.tp-pt-ico {
+  width:22px; height:22px; min-width:22px; background:var(--gold); color:var(--black);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:.58rem; margin-top:2px;
+}
+.tp-pt-txt strong { font-size:.88rem; color:var(--dark); display:block; margin-bottom:2px; }
+.tp-pt-txt span   { font-size:.84rem; color:var(--gray); }
+
+/* Visual pane */
+.tp-vis {
+  height:390px; border-radius:8px; overflow:hidden; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.tp-vis-bg  { position:absolute; inset:0; background:linear-gradient(135deg,var(--dark) 0%,var(--dark3) 100%); }
+.tp-vis-pat {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(45deg,rgba(242,196,12,.05) 25%,transparent 25%),
+    linear-gradient(-45deg,rgba(242,196,12,.05) 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,rgba(242,196,12,.05) 75%),
+    linear-gradient(-45deg,transparent 75%,rgba(242,196,12,.05) 75%);
+  background-size:38px 38px;
+  background-position:0 0,0 19px,19px -19px,-19px 0;
+}
+.tp-vis-ico   { position:relative; z-index:1; font-size:7.5rem; color:var(--gold); opacity:.18; }
+.tp-vis-label {
+  position:absolute; bottom:0; left:0; right:0;
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+  padding:28px 22px 18px; z-index:2;
+}
+.tp-vis-label h4 { font:700 1.08rem/1 'Montserrat',sans-serif; color:var(--white); }
+.tp-vis-label p  { font-size:.78rem; color:var(--gold); margin-top:4px; }

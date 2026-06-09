@@ -1,0 +1,80 @@
+/* ─── Hero ──────────────────────────────────────────────── */
+#hero {
+  min-height:100vh; background:var(--black);
+  position:relative; display:flex; align-items:center; overflow:hidden;
+}
+.hero-bg { position:absolute; inset:0; overflow:hidden; }
+
+.h-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(242,196,12,.03) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(242,196,12,.03) 1px, transparent 1px);
+  background-size:55px 55px;
+}
+.h-stripe {
+  position:absolute; bottom:0; right:0; width:55%; height:100%;
+  background:linear-gradient(135deg,transparent 35%,rgba(242,196,12,.05) 35%);
+}
+
+/* Floating blobs */
+.blob {
+  position:absolute; background:var(--gold); border-radius:50%;
+  opacity:.06; pointer-events:none;
+}
+.blob-1 { width:600px; height:600px; top:-220px; right:-80px; animation:bl1 9s ease-in-out infinite; }
+.blob-2 { width:300px; height:300px; bottom:60px; left:8%; opacity:.05; animation:bl2 7s ease-in-out infinite; }
+.blob-3 { width:180px; height:180px; top:35%; right:22%; opacity:.04; animation:bl3 11s ease-in-out infinite; }
+@keyframes bl1 { 0%,100%{transform:translateY(0) scale(1)}  50%{transform:translateY(-28px) scale(1.04)} }
+@keyframes bl2 { 0%,100%{transform:translateX(0)}           50%{transform:translateX(18px)} }
+@keyframes bl3 { 0%,100%{transform:rotate(0)}               50%{transform:rotate(30deg)} }
+
+/* Hero content */
+.hero-body { position:relative; z-index:2; max-width:720px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(242,196,12,.12); border:1px solid var(--gold-border);
+  color:var(--gold); font:.78rem/1 'Montserrat',sans-serif;
+  font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  padding:8px 16px; border-radius:30px; margin-bottom:22px;
+  animation:fadeUp .8s ease .3s both;
+}
+.hero-badge i { animation:pulse 2s infinite; }
+@keyframes pulse  { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-h1 {
+  font:900 clamp(2.4rem,5.5vw,4.3rem)/1.1 'Montserrat',sans-serif;
+  color:var(--white); margin-bottom:22px;
+  animation:fadeUp .8s ease .5s both;
+}
+.hero-h1 .gold { color:var(--gold); display:block; }
+.hero-p {
+  font-size:1.05rem; color:rgba(255,255,255,.72);
+  line-height:1.85; max-width:540px; margin-bottom:38px;
+  animation:fadeUp .8s ease .7s both;
+}
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp .8s ease .9s both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* Stats bar */
+.hero-stats {
+  position:absolute; bottom:0; left:0; right:0; z-index:3;
+  background:rgba(242,196,12,.96);
+  display:flex;
+}
+.h-stat {
+  flex:1; padding:18px 20px; text-align:center;
+  border-right:1px solid rgba(0,0,0,.1);
+}
+.h-stat:last-child { border-right:none; }
+.h-stat-n { font:900 1.9rem/1 'Montserrat',sans-serif; color:var(--black); display:block; }
+.h-stat-l { font-size:.68rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(0,0,0,.65); margin-top:4px; }
+
+/* Scroll cue */
+.scroll-cue {
+  position:absolute; bottom:90px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:rgba(255,255,255,.35); font-size:.65rem; letter-spacing:2px; text-transform:uppercase;
+  z-index:2; animation:sc 2s ease-in-out infinite;
+}
+.scroll-cue::after { content:''; width:1px; height:38px; background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent); }
+@keyframes sc { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }

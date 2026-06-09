@@ -1,0 +1,31 @@
+/* ─── Responsive ────────────────────────────────────────── */
+@media (max-width:1024px) {
+  .about-grid { grid-template-columns:1fr; gap:48px; }
+  .img-stack  { height:340px; }
+  .vm-grid    { grid-template-columns:1fr; }
+  .ct-grid    { grid-template-columns:1fr; }
+  .ft-grid    { grid-template-columns:1fr 1fr; gap:38px; }
+}
+
+@media (max-width:768px) {
+  .sec        { padding:68px 0; }
+  .nav-links  { display:none; }
+  .ham        { display:flex; }
+  .svc-grid   { grid-template-columns:1fr 1fr; }
+  .co-grid    { grid-template-columns:1fr; }
+  .tabs-nav   { overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+  .tab-pane.on { grid-template-columns:1fr; }
+  .tp-vis     { display:none; }
+  .hero-stats { display:none; }
+  .f-row      { grid-template-columns:1fr; }
+  .ft-grid    { grid-template-columns:1fr; gap:34px; }
+  .ft-bot     { flex-direction:column; gap:10px; text-align:center; }
+  .scroll-cue { display:none; }
+}
+
+@media (max-width:480px) {
+  .svc-grid       { grid-template-columns:1fr; }
+  .at-features    { grid-template-columns:1fr; }
+  .hero-btns      { flex-direction:column; }
+  .hero-btns .btn { width:100%; justify-content:center; }
+}

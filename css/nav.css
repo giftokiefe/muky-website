@@ -1,0 +1,53 @@
+/* ─── Nav ───────────────────────────────────────────────── */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:22px 0;
+  transition:background .4s, padding .4s, box-shadow .4s;
+}
+#nav.solid { background:var(--black); padding:13px 0; box-shadow:0 4px 30px rgba(0,0,0,.4); }
+.nav-inner  { display:flex; align-items:center; justify-content:space-between; }
+.nav-logo   { display:flex; align-items:center; gap:11px; }
+.nav-logo-icon {
+  width:42px; height:42px; background:var(--gold); border-radius:5px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; color:var(--black); flex-shrink:0;
+}
+.nav-logo-words { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.25rem; color:var(--white); }
+.nav-logo-words small { display:block; font-size:.62rem; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:var(--gold); }
+.nav-links { display:flex; align-items:center; gap:4px; }
+.nav-links a {
+  font:.6rem/1 'Montserrat',sans-serif; font-weight:700; font-size:.78rem;
+  letter-spacing:1px; text-transform:uppercase;
+  color:rgba(255,255,255,.82); padding:8px 12px; border-radius:4px;
+  transition:color .25s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:2px; left:50%; width:0; height:2px;
+  background:var(--gold); transform:translateX(-50%); transition:width .28s;
+}
+.nav-links a:hover,
+.nav-links a.act            { color:var(--gold); }
+.nav-links a:hover::after,
+.nav-links a.act::after     { width:60%; }
+.nav-links .btn-gold        { padding:9px 18px; }
+.nav-links .btn-gold::after { display:none; }
+
+/* ─── Hamburger ─────────────────────────────────────────── */
+.ham { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:6px; z-index:1100; }
+.ham span { width:26px; height:2px; background:var(--white); border-radius:2px; transition:var(--t); }
+.ham.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+.ham.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+.ham.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+/* ─── Mobile menu ───────────────────────────────────────── */
+.mob-menu {
+  display:none; position:fixed; inset:0; background:var(--black);
+  z-index:1050; flex-direction:column; align-items:center; justify-content:center; gap:28px;
+}
+.mob-menu.open { display:flex; }
+.mob-menu a {
+  font:800 1.5rem/1 'Montserrat',sans-serif;
+  text-transform:uppercase; letter-spacing:3px;
+  color:var(--white); transition:color .25s;
+}
+.mob-menu a:hover { color:var(--gold); }
